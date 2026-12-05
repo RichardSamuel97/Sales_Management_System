@@ -113,7 +113,6 @@ SALES_DATE = "dates"
 RECEIVED_COLUMN = "recieved_amount"  # Your database uses this spelling
 PAYMENT_AMOUNT = "amount_paid"
 
-
 # Navigation Menu
 st.sidebar.title("Navigation")
 
@@ -125,10 +124,9 @@ page = st.sidebar.radio("Go to", pages, key="project_navigation")
 
 st.sidebar.divider()
 
-######################################################################################
+# Customer Sales Table Linking
 
-
-######################################################################################################
+st.sidebar.write("**Customer Sales Table**")
 if st.sidebar.button("Customer Sales", key="customer_sales_button",type="secondary"):
     st.switch_page("c.sales.py")
 
@@ -149,9 +147,6 @@ if not is_superadmin:
     visible_branches = branches_df[branches_df["branch_id"] == user_branch_id].copy()
 else:
     visible_branches = branches_df.copy()
-
-
-
 
 # Page-1:Dashboard and Reports 
 if page == "Dashboard & Reports":
@@ -202,8 +197,6 @@ if page == "Dashboard & Reports":
 
     with col4:
             end_date = st.date_input("End Date", end_default)
-
-
 
     if start_date > end_date:
             st.error("Start date cannot be after end date.")
@@ -273,9 +266,6 @@ div[data-testid="stMetricValue"] > div {
 </style>
 """, unsafe_allow_html=True)
 
-
-
-
     col1, col2, col3, col4 = st.columns(4)
 
     with col1:
@@ -293,10 +283,6 @@ div[data-testid="stMetricValue"] > div {
 
         st.metric("Pending Percentage Pct", f"**{pending_pct:.2f}%**")
 
-
- 
-
-  
 
 # Page-2:Data Entry Workspace
 elif page == "Data Entry Workspace":
@@ -364,6 +350,12 @@ elif page == "Data Entry Workspace":
                     )
                     st.success("Sale saved to MySQL.")
                     st.rerun()
+        st.subheader( "Recent Sale Entry" )
+        st.dataframe(
+                read_data("SELECT * FROM customer_sales ORDER BY sale_id DESC LIMIT 100"),
+                use_container_width=True,
+                hide_index=True,
+            )
         
 
     with tab2:
@@ -396,7 +388,6 @@ elif page == "Data Entry Workspace":
                 use_container_width=True,
                 hide_index=True,
             )
-
 
 
 # Page-3:Advanced SQL Engine
